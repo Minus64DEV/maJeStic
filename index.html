@@ -12,23 +12,25 @@
     </div>
     <nav>
         <ul>
-            <li>file</li>
-            <li>edit</li>
-            <li>tools</li>
-            <li>help</li>
+            <li onclick="openFileMenu()" onmouseenter="showContext('File option menu')" onmouseleave="hideContext()">file</li>
+            <li onclick="openFileMenu()" onmouseenter="showContext('Edition menu')" onmouseleave="hideContext()">edit</li>
+            <li onclick="openFileMenu()" onmouseenter="showContext('Tools')" onmouseleave="hideContext()">tools</li>
+            <li onclick="openFileMenu()" onmouseenter="showContext('Help tab')" onmouseleave="hideContext()">help</li>
         </ul>
 
         <ul id="window_tabs">
-            <li><p>Script1</p> <button>&#x2716;</button></li>
-            <li class="currentnow"><p>TestRoom</p> <button>&#x2716;</button></li>
-            <li><p>Tab Design</p> <button>&#x2716;</button></li>
+            <li id="CurrentTab"><p>TestRoom</p> <button>&#x2716;</button></li>
         </ul>
         <ul>
-            <li>Play</li>
-            <li>Pause</li>
-            <li>Stop</li>
+            <li onclick="openFileMenu()" onmouseenter="showContext('Play game')" onmouseleave="hideContext()">Play</li>
+            <li onclick="openFileMenu()" onmouseenter="showContext('Pause game')" onmouseleave="hideContext()">Pause</li>
+            <li onclick="openFileMenu()" onmouseenter="showContext('Stop game')" onmouseleave="hideContext()">Stop</li>
         </ul>
     </nav>
+
+    <section id="leftTab">
+
+    </section>
 
     <script src="./behavior.js"></script>
 </body>

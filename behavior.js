@@ -1,21 +1,26 @@
-document.body.innerHTML+="<canvas id='scene_editor'></canvas>"
-surf = scene_editor;
-var bounds = surf.getBoundingClientRect();
+const contextBox = document.getElementById("context_box")
 
-surf.width = window.innerWidth-bounds.left*2;
-surf.height = window.innerHeight-bounds.top*1.1;
+function openFileMenu(){
 
-ctx = scene_editor.getContext("2d");
+}
 
-engine_mouse_x = null;
-engine_mouse_y = null;
+mouse_x = null;
+mouse_y = null;
 
 window.addEventListener("mousemove", (e)=>{
-    engine_mouse_x = e.clientX;
-    engine_mouse_y = e.clientY;
+    mouse_x = e.clientX;
+    mouse_y = e.clientY;
+    contextBox.style.left = (mouse_x+4)+"px"
+    contextBox.style.top = (mouse_y+4)+"px"
 })
 
-window.addEventListener("resize", (e)=>{
-    surf.width = window.innerWidth-bounds.left*2;
-    surf.height = window.innerHeight-bounds.top*1.1;
-})
+function showContext(contextMessage="Placeholder"){
+    contextBox.innerHTML=contextMessage;
+    contextBox.style.border = "1px solid white"
+    contextBox.style.background="#000000"
+    contextBox.style.opacity = "1";
+}
+
+function hideContext(contextMessage="Placeholder"){
+    contextBox.style.opacity = "0";
+}
