@@ -1,0 +1,189 @@
+* {
+    padding: 0;
+    margin: 0;
+    font-family: "gonts";
+    font-size: small;
+    color: #dddddd;
+}
+
+@font-face {
+    font-family: "gonts";
+    src: url(../Resources/Gontserrat-Light.ttf);
+}
+
+@font-face {
+    font-family: "TermF4";
+    src: url(../Resources/TerminalF4.ttf);
+}
+
+html {
+    width: 100%;
+    height: 95%;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    height: 100%;
+    background: #222222;
+    box-sizing: border-box;
+    margin: 0;
+}
+
+nav {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    position: sticky;
+    width: 100%;
+    background: linear-gradient(#333333, #111111);
+
+    ul {
+        display: flex;
+        flex-direction: row;
+        list-style: none;
+
+        li {
+            box-sizing: border-box;
+            padding: 0 10px 0 10px;
+            cursor: cell;
+            border-left: 3px solid #212121;
+            border-top: 3px solid #444444;
+            border-right: 3px solid #000000;
+            border-bottom: 3px solid #212121;
+        }
+
+        li:hover {
+            background: linear-gradient(#111111, #333333);
+        }
+    }
+}
+
+#window_tabs {
+    flex-grow: 2;
+    overflow-x: scroll;
+    scrollbar-width: none;
+
+    li {
+        border-left: 3px solid #212121;
+        border-top: 3px solid #444444;
+        border-right: 3px solid #000000;
+        border-bottom: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-direction: row;
+        background: #000000;
+        border-radius: 10px 10px 0px 0px;
+    }
+
+    #CurrentTab {
+        background: #222222;
+    }
+
+    button {
+        background: none;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 80%;
+        border-radius: 100px;
+        aspect-ratio: 1/1;
+        border: 0;
+    }
+
+    button:hover {
+        background: #ff0000
+    }
+}
+
+#context_box {
+    opacity: 0;
+    transition: 0.1s;
+    position: fixed;
+    z-index: 9;
+}
+
+.not_available {
+    background: black;
+    color: #333333
+}
+
+#main_app {
+    display: flex;
+
+    box-sizing: border-box;
+    border-top: 3px solid #222222;
+    border-left: 3px solid #444444;
+    border-right: 3px solid #111111;
+    border-bottom: 3px solid #000000;
+    width: 100%;
+    height: 100%;
+    background: #000;
+}
+
+#actives_navigator {
+    width: 19rem;
+    border-right: 3px solid #222;
+}
+
+#context_menu{
+    border-radius: 3px;
+
+
+    z-index: 9;
+    min-width: 32rem;
+    position: fixed;
+    display: none;
+    list-style: none;
+    background: #111111;
+    cursor: default;
+
+    .options{
+        padding: 5px;
+        cursor: pointer;
+        border-top: 3px solid #222222;
+        border-left: 3px solid #444444;
+        border-right: 3px solid #111111;
+        border-bottom: 3px solid #000000;
+    }
+    .options:hover{
+        background: #444;
+    }
+}
+
+#code_editor{
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    font-family: "TermF4";
+    padding: 10px;
+    box-sizing: border-box;
+
+    textarea{
+        font-family: inherit;
+        scrollbar-width: none;
+        outline: none;
+        width: 100%;
+        border: 0;
+        background: #000;
+        line-height: 1rem;
+        resize: none;
+        padding-left: 5px;
+    }
+}
+#row_counter{
+    height: 100%;
+    max-height: 100%;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    width: 3rem;
+    display: flex;
+    flex-direction: column;
+    list-style: none;
+    border-right: 1px solid #222;
+    li{
+        line-height: 1rem;
+        font-family: "TermF4";
+    }
+}
