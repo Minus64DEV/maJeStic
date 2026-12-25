@@ -10,35 +10,59 @@
     <div id="context_box">
         Placeholder, ignore me.
     </div>
-    <ul id="context_menu" onmouseleave="hide_context_menu()">
-        <li>Clipboard</li>
-        <li class = "options">Copy</li>
-        <li class = "options">Cut</li>
-        <li class = "options">Paste</li>
-    </ul>
+    <ul id="context_menu" onmouseleave="hide_context_menu()"></ul>
     <nav>
         <ul>
-            <li onclick="openFileMenu()" onmouseenter="showContext('File option menu')" onmouseleave="hideContext()">file</li>
-            <li onclick="openFileMenu()" onmouseenter="showContext('Edition menu')" onmouseleave="hideContext()">edit</li>
+            <li onclick="openFileMenu()" onmouseenter="showContext('File option menu')" onmouseleave="hideContext(); hideFileMenu();">file
+                <ul class = "verticalMenu" id="file_menu">
+                    <li>Create a new game</li>
+                    <li>Save my game</li>
+                    <li>Save my game as...</li>
+                </ul>
+            </li>
+            <li onclick="openEditMenu()" onmouseenter="showContext('Edition menu')" onmouseleave="hideContext()">
+                edit
+                <ul class = "verticalMenu" id="editor_menu">
+                    <li>Undo</li>
+                    <li>Re-do</li>
+                    <li>Preferences</li>
+                </ul>
+            </li>
             <li onclick="openFileMenu()" onmouseenter="showContext('Tools')" onmouseleave="hideContext()">tools</li>
             <li onclick="openFileMenu()" onmouseenter="showContext('Help tab')" onmouseleave="hideContext()">help</li>
         </ul>
 
         <ul id="window_tabs">
-            <li id="CurrentTab"><p>Code editor</p> <button>&#x2716;</button></li>
+            
         </ul>
         <ul>
-            <li onclick="openFileMenu()" onmouseenter="showContext('Play game')" onmouseleave="hideContext()">&#x23F5;</li>
-            <li class="not_available" onclick="openFileMenu()" onmouseenter="showContext('Pause game')" onmouseleave="hideContext()">&#x23F8;</li>
-            <li class="not_available" onclick="openFileMenu()" onmouseenter="showContext('Stop game')" onmouseleave="hideContext()">&#x23F9;</li>
+            <li onclick="playGame()" onmouseenter="showContext('Play game')" onmouseleave="hideContext()">&#x23F5;</li>
+            <li class="not_available" onclick="" onmouseenter="showContext('Pause game')" onmouseleave="hideContext()">&#x23F8;</li>
+            <li class="not_available" onclick="" onmouseenter="showContext('Stop game')" onmouseleave="hideContext()">&#x23F9;</li>
         </ul>
     </nav>
 
+    <section id="game_window">
+        <section onmousedown="drag_test_game()" id="topbar">
+            <h2 id="game_title">Generic game #1</h2>
+            <h2>res: [640, 480] || aspect: 4:3</h2>
+            <ul>
+                <li><button>x</button></li>
+            </ul>
+        </section>
+        <canvas id="game_test" width="640" height="480"></canvas>
+    </section>
+
     <section id="main_app">
         <section id="actives_navigator">
-
+            <ul id = "instance_navigator">
+            </ul>
+            <ul id="script_navigator" onmouseenter="setMenuToActives()">
+            </ul>
         </section>
-        <section id="code_editor">
+
+
+        <section id="code_editor" onmouseenter="setMenuToClipboard()">
             <ul id="row_counter">
                 <li>1</li>
             </ul>

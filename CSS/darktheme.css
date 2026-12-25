@@ -6,6 +6,11 @@
     color: #dddddd;
 }
 
+::selection{
+    background: #fff;
+    color: #000;
+}
+
 @font-face {
     font-family: "gonts";
     src: url(../Resources/Gontserrat-Light.ttf);
@@ -77,10 +82,6 @@ nav {
         border-radius: 10px 10px 0px 0px;
     }
 
-    #CurrentTab {
-        background: #222222;
-    }
-
     button {
         background: none;
         display: flex;
@@ -98,7 +99,7 @@ nav {
 }
 
 #context_box {
-    opacity: 0;
+    display: none;
     transition: 0.1s;
     position: fixed;
     z-index: 9;
@@ -123,13 +124,83 @@ nav {
 }
 
 #actives_navigator {
-    width: 19rem;
+    min-width: 19rem;
+    max-width: 50%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
     border-right: 3px solid #222;
+    resize: horizontal;
+}
+
+#instance_navigator{
+    display: flex;
+    flex-direction: column;
+    flex-grow: 3;
+}
+
+#script_navigator{
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    border-top: 3px solid #212121;
+}
+
+#game_test{
+    background: #000;
+}
+
+#game_window{
+    z-index: 11;
+    position: absolute;
+    background: #111;
+    user-select: none;
+    top: 0;
+    display: none;
+
+    border-left: 3px solid #222;
+    border-top: 3px solid #444;
+    border-right: 3px solid #111;
+    border-bottom: 3px solid #222;
+
+    #topbar{
+        height: 2rem;
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    ul{
+        height: 100%;
+        display: flex;
+        flex-direction: row;
+        cursor: grab;
+        list-style: none;
+        button{
+            aspect-ratio: 1/1;
+            height: 100%;
+            background: none;
+            border: none;
+            background: #330000;
+            transition: 0.2s;
+        }
+        button:hover{
+            aspect-ratio: 1/1;
+            height: 100%;
+            background: none;
+            border: none;
+            background: #aa0000;
+        }
+    }
+
+    ul:active{
+        cursor: grabbing;
+    }
 }
 
 #context_menu{
     border-radius: 3px;
-
 
     z-index: 9;
     min-width: 32rem;
@@ -153,7 +224,7 @@ nav {
 }
 
 #code_editor{
-    display: flex;
+    display: none;
     flex-direction: row;
     width: 100%;
     font-family: "TermF4";
@@ -186,4 +257,14 @@ nav {
         line-height: 1rem;
         font-family: "TermF4";
     }
+}
+
+.verticalMenu{
+    background: #111;
+    z-index: 9;
+    position: absolute;
+    display: none;
+    flex-direction: column;
+    padding-bottom: 0.6rem;
+    border-bottom: 3px solid #333;
 }
