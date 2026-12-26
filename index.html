@@ -36,18 +36,19 @@
             
         </ul>
         <ul>
-            <li onclick="playGame()" onmouseenter="showContext('Play game')" onmouseleave="hideContext()">&#x23F5;</li>
-            <li class="not_available" onclick="" onmouseenter="showContext('Pause game')" onmouseleave="hideContext()">&#x23F8;</li>
-            <li class="not_available" onclick="" onmouseenter="showContext('Stop game')" onmouseleave="hideContext()">&#x23F9;</li>
+            <li id = "runGame" onclick="playGame();" onmouseenter="showContext('Play game')" onmouseleave="hideContext()">&#x23F5;</li>
+            <li id="pauseGame" class="not_available" onclick="pauseGame();" onmouseenter="showContext('Pause game')" onmouseleave="hideContext()">&#x23F8;</li>
+            <li id="mstopGame" class="not_available" onclick="stopGame();" onmouseenter="showContext('Stop game')" onmouseleave="hideContext()">&#x23F9;</li>
         </ul>
     </nav>
 
     <section id="game_window">
-        <section onmousedown="drag_test_game()" id="topbar">
+        <section onmousedown="dragging = true;" id="topbar">
             <h2 id="game_title">Generic game #1</h2>
             <h2>res: [640, 480] || aspect: 4:3</h2>
             <ul>
-                <li><button>x</button></li>
+                <li><button onclick="setFullscreenBor()">O</button></li>
+                <li><button id="closer" onclick="stopGame()">X</button></li>
             </ul>
         </section>
         <canvas id="game_test" width="640" height="480"></canvas>

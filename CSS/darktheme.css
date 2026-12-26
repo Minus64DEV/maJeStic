@@ -182,7 +182,7 @@ nav {
             height: 100%;
             background: none;
             border: none;
-            background: #330000;
+            background: #000033;
             transition: 0.2s;
         }
         button:hover{
@@ -190,7 +190,13 @@ nav {
             height: 100%;
             background: none;
             border: none;
-            background: #aa0000;
+            background: #222288;
+        }
+        #closer{
+            background: #220000;
+        }
+        #closer:hover{
+            background: #660000;
         }
     }
 
