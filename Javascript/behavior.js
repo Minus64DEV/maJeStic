@@ -26,6 +26,13 @@ var mouse_y = null;
 var last_mouse_y = null;
 var last_mouse_x = null;
 
+//Time management and deltas
+expected_frames = 60;
+const target_delta = 1000/expected_frames
+var current_delta = 0;
+var last_time = 0;
+var delta_time = 0;
+
 //Flags
 var running = false;
 var ableToRun = false;
@@ -238,10 +245,6 @@ class PlayingObject{
     }
 }
 
-object_list[0] = new PlayingObject(10, 10);
-object_list[1] = new PlayingObject(10, 20);
-object_list[1].hspp = 5
-
 //.........................................
 //........      EndInstancing      ........
 //#endregion...............................
@@ -327,6 +330,17 @@ function gameloop(ctimer){
 
     if (ableToRun){
         requestAnimationFrame(gameloop);
+    }
+}
+
+function render(ctimer){
+    if (running){
+        step_everything()
+        draw_everything()
+    }
+
+    if (ableToRun){
+        requestAnimationFrame(render);
     }
 }
 
